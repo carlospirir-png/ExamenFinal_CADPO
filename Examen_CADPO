@@ -1,0 +1,67 @@
+#CADPO Examen Final
+#LIBRERIA IMPORTADA
+import mysql.connector
+
+#CONEXION A LA BASE DE DATOS
+conexion = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="123456789",
+    database="Restaurante"
+)
+
+cursor = conexion.cursor()
+print("Bienvenido al sistema de restaurante!!")
+
+#EMPIEZA EL BUCLE 
+while True:
+    print("1. Agregar un plato.")
+    print("2. Eliminar un plato.")
+    print("3. Ver Menu.")
+    print("4. Salir")
+    opcion = input("Elija su opcion:\n ")
+
+    if opcion == "1":
+        #SQL PARA AGREGAR UN PLATILLO
+        Restaurante = input("Ingrese el nombre del plato: ").strip
+        if Restaurante:
+            sql = "INSERT INTO Restaurante(Plato) VALUES (%s)"
+            valores = (Restaurante, )
+            cursor.execute = (sql, valores)
+            conexion.commit()
+            print(f"El plato fue guardado correctamente \n")
+        else:
+            print("No se pudo agregar este plato. \n")
+
+    elif opcion == "2":
+        #SQL PARA ELIMINAR
+        Restaurante= input("Ingrese el nombre del plato a eliminar: ").strip
+        sql = "DELETE FROM Restaurante (plato) VALUES (%S)"
+        valores = (Restaurante,)
+        cursor.execute = (sql, valores)
+        conexion.commit()
+        if cursor.rowcount > 0:
+            print("El plato fue eliminado correctamente")
+        else:
+            print("Este plato no existe!")
+
+    elif opcion == "3":
+        #SQL PARA PODER VER LOS PLATOS AGREGADOS 
+        cursor.execute("SELECT id, Plato FROM Restaurante")
+        Restaurante = cursor.fetchall()
+        print("Los platillos son los siguiente:")
+        if len(Restaurante) == 0:
+            print("El menu esta vacio")
+        else:
+            #FOR PARA RECORRER Y MOSTRAR LOS PLATILLOS
+            for Restaurante in Restaurante:
+                print(f"{Restaurante[0]}.  {Restaurante[1]}")
+    elif opcion == "4":
+        #MENSAJE PARA SALIR DEL SISTEMA
+        print("Gracias por usar el sistema de restaurante")
+        break
+    else:
+        #EN DADO CASO QUE EL USUARIO INTRODUJO MAL SU ELECCION
+        print("Tiene que elegir una opcion entre el 1 y el 4")
+cursor.close()
+conexion.close()
